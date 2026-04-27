@@ -8,8 +8,7 @@ python-jose[cryptography]
 passlib[bcrypt]
 bcrypt==4.0.1
 python-dotenv
-tensorflow==2.13.0
+tensorflow-cpu==2.13.0
 numpy<2.0
 pillow
-ultralytics
 pydantic[email]
