@@ -1,0 +1,534 @@
+[
+  {
+    "class_name": "Apple___Apple_scab",
+    "display_name": "Apple Scab",
+    "plant": "Apple",
+    "severity": "moderate",
+    "description": "Fungal disease caused by Venturia inaequalis, producing olive-green to black lesions on leaves and fruit.",
+    "prevention": [
+      "Apply fungicides (captan or myclobutanil) from green tip through petal fall.",
+      "Remove and destroy fallen leaves in autumn to reduce overwintering spores.",
+      "Plant scab-resistant apple varieties such as Liberty, Enterprise, or Freedom.",
+      "Ensure proper tree spacing and pruning for good air circulation.",
+      "Avoid overhead irrigation to keep foliage dry."
+    ]
+  },
+  {
+    "class_name": "Apple___Black_rot",
+    "display_name": "Apple Black Rot",
+    "plant": "Apple",
+    "severity": "high",
+    "description": "Caused by Botryosphaeria obtusa, leading to leaf spots, fruit rot, and cankers on branches.",
+    "prevention": [
+      "Prune and destroy all dead or cankered wood during dormant season.",
+      "Remove mummified fruit from trees and ground.",
+      "Apply captan or thiophanate-methyl fungicide during the growing season.",
+      "Maintain tree vigor through balanced fertilization.",
+      "Avoid wounding trees during cultivation."
+    ]
+  },
+  {
+    "class_name": "Apple___Cedar_apple_rust",
+    "display_name": "Cedar Apple Rust",
+    "plant": "Apple",
+    "severity": "moderate",
+    "description": "Fungal disease caused by Gymnosporangium juniperi-virginianae, requiring both cedar and apple hosts to complete its lifecycle.",
+    "prevention": [
+      "Remove nearby eastern red cedar or juniper trees within a 2-mile radius if possible.",
+      "Apply myclobutanil or mancozeb fungicide from pink bud through 2 weeks after petal fall.",
+      "Plant rust-resistant apple varieties like Redfree or Williams Pride.",
+      "Scout cedar trees and prune off galls before they produce spores in spring.",
+      "Ensure good air circulation around apple trees."
+    ]
+  },
+  {
+    "class_name": "Apple___healthy",
+    "display_name": "Healthy Apple",
+    "plant": "Apple",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Continue regular monitoring for early signs of disease.",
+      "Maintain a consistent watering and fertilization schedule.",
+      "Prune annually to promote air circulation and sunlight penetration.",
+      "Apply dormant oil spray in late winter to control overwintering pests.",
+      "Keep the orchard floor clean of fallen leaves and debris."
+    ]
+  },
+  {
+    "class_name": "Blueberry___healthy",
+    "display_name": "Healthy Blueberry",
+    "plant": "Blueberry",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Maintain soil pH between 4.5 and 5.5 for optimal blueberry health.",
+      "Mulch around plants with pine bark or sawdust to conserve moisture.",
+      "Prune older canes annually to encourage new productive growth.",
+      "Monitor for common pests like blueberry maggot and spotted wing drosophila.",
+      "Ensure adequate but not excessive watering during fruit development."
+    ]
+  },
+  {
+    "class_name": "Cherry_(including_sour)___Powdery_mildew",
+    "display_name": "Cherry Powdery Mildew",
+    "plant": "Cherry",
+    "severity": "moderate",
+    "description": "Caused by Podosphaera clandestina, producing white powdery patches on leaves, shoots, and fruit.",
+    "prevention": [
+      "Apply sulfur-based or potassium bicarbonate fungicide at first sign of infection.",
+      "Prune trees to improve air circulation and reduce humidity around foliage.",
+      "Avoid excessive nitrogen fertilization which promotes susceptible new growth.",
+      "Water at the base of the tree rather than overhead.",
+      "Remove and destroy heavily infected shoots during pruning."
+    ]
+  },
+  {
+    "class_name": "Cherry_(including_sour)___healthy",
+    "display_name": "Healthy Cherry",
+    "plant": "Cherry",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Continue regular inspection for signs of powdery mildew or leaf spot.",
+      "Maintain proper pruning schedule to ensure good light penetration.",
+      "Apply balanced fertilizer in early spring.",
+      "Protect fruit from birds using netting if necessary.",
+      "Water deeply but infrequently to encourage deep root growth."
+    ]
+  },
+  {
+    "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "display_name": "Corn Gray Leaf Spot",
+    "plant": "Corn",
+    "severity": "high",
+    "description": "Caused by Cercospora zeae-maydis, producing rectangular gray lesions that follow leaf veins.",
+    "prevention": [
+      "Rotate crops — avoid planting corn in the same field consecutively.",
+      "Use resistant or tolerant corn hybrids.",
+      "Till crop residue to reduce overwintering inoculum.",
+      "Apply foliar fungicides (strobilurin or triazole) at VT/R1 stage if conditions favor disease.",
+      "Ensure adequate plant spacing to improve air movement through the canopy."
+    ]
+  },
+  {
+    "class_name": "Corn_(maize)___Common_rust_",
+    "display_name": "Corn Common Rust",
+    "plant": "Corn",
+    "severity": "moderate",
+    "description": "Caused by Puccinia sorghi, producing reddish-brown pustules on both leaf surfaces.",
+    "prevention": [
+      "Plant resistant corn hybrids with Rp genes for rust resistance.",
+      "Apply foliar fungicides if rust appears before tasseling and conditions are favorable.",
+      "Scout fields regularly during cool, humid weather (60–77°F).",
+      "Early planting can help avoid peak spore periods.",
+      "Ensure balanced fertility — stressed plants are more susceptible."
+    ]
+  },
+  {
+    "class_name": "Corn_(maize)___Northern_Leaf_Blight",
+    "display_name": "Corn Northern Leaf Blight",
+    "plant": "Corn",
+    "severity": "high",
+    "description": "Caused by Exserohilum turcicum, producing large cigar-shaped gray-green lesions on leaves.",
+    "prevention": [
+      "Plant hybrids with Ht gene resistance to Northern Leaf Blight.",
+      "Rotate away from corn for at least one year.",
+      "Manage crop residue through tillage to reduce inoculum.",
+      "Apply fungicide at tassel emergence if disease pressure is high.",
+      "Avoid late planting which increases exposure to favorable disease conditions."
+    ]
+  },
+  {
+    "class_name": "Corn_(maize)___healthy",
+    "display_name": "Healthy Corn",
+    "plant": "Corn",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Continue scouting for common diseases like rust and leaf blight.",
+      "Maintain proper nitrogen and potassium levels for strong plant immunity.",
+      "Rotate crops annually to break disease cycles.",
+      "Ensure adequate plant populations for good air circulation.",
+      "Monitor for insect pests that can create entry wounds for pathogens."
+    ]
+  },
+  {
+    "class_name": "Grape___Black_rot",
+    "display_name": "Grape Black Rot",
+    "plant": "Grape",
+    "severity": "high",
+    "description": "Caused by Guignardia bidwellii, producing brown lesions on leaves and shriveled black mummified berries.",
+    "prevention": [
+      "Remove mummified fruit and infected plant parts before bud break.",
+      "Apply mancozeb or myclobutanil fungicide from early bloom through veraison.",
+      "Maintain an open canopy through proper training and leaf removal.",
+      "Ensure good air circulation and sunlight penetration in the vine canopy.",
+      "Avoid excessive irrigation during fruit development."
+    ]
+  },
+  {
+    "class_name": "Grape___Esca_(Black_Measles)",
+    "display_name": "Grape Esca (Black Measles)",
+    "plant": "Grape",
+    "severity": "high",
+    "description": "A complex fungal disease caused by multiple fungi including Phaeomoniella and Phaeoacremonium, causing tiger-stripe leaf patterns.",
+    "prevention": [
+      "Prune during dry weather and protect large wounds with wound sealant.",
+      "Remove and destroy severely infected vines to prevent spread.",
+      "Avoid large pruning wounds — use double pruning techniques.",
+      "Apply biocontrol agents like Trichoderma to pruning wounds.",
+      "Maintain vine vigor through balanced nutrition and irrigation."
+    ]
+  },
+  {
+    "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "display_name": "Grape Leaf Blight",
+    "plant": "Grape",
+    "severity": "moderate",
+    "description": "Caused by Pseudocercospora vitis, producing angular brown spots with dark borders on leaves.",
+    "prevention": [
+      "Apply fungicides like copper-based products or mancozeb preventively.",
+      "Remove and destroy infected leaves to reduce inoculum.",
+      "Improve air circulation through proper vine training and canopy management.",
+      "Avoid overhead watering to keep foliage dry.",
+      "Ensure adequate spacing between vines during planting."
+    ]
+  },
+  {
+    "class_name": "Grape___healthy",
+    "display_name": "Healthy Grape",
+    "plant": "Grape",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Continue monitoring for early signs of black rot, mildew, or leaf blight.",
+      "Maintain proper vine training and regular canopy management.",
+      "Apply preventive sulfur or copper sprays during humid periods.",
+      "Ensure balanced fertilization — excess nitrogen promotes disease.",
+      "Keep the vineyard floor clean of fallen berries and debris."
+    ]
+  },
+  {
+    "class_name": "Orange___Haunglongbing_(Citrus_greening)",
+    "display_name": "Citrus Greening (Huanglongbing)",
+    "plant": "Orange",
+    "severity": "critical",
+    "description": "Caused by the bacterium Candidatus Liberibacter, spread by the Asian citrus psyllid. There is currently no cure.",
+    "prevention": [
+      "Control the Asian citrus psyllid vector with systemic insecticides (imidacloprid).",
+      "Use only certified disease-free nursery stock for new plantings.",
+      "Remove and destroy infected trees promptly to reduce spread.",
+      "Apply foliar nutritional sprays to help manage symptoms in affected trees.",
+      "Report suspected cases to agricultural authorities immediately."
+    ]
+  },
+  {
+    "class_name": "Peach___Bacterial_spot",
+    "display_name": "Peach Bacterial Spot",
+    "plant": "Peach",
+    "severity": "moderate",
+    "description": "Caused by Xanthomonas arboricola pv. pruni, producing angular water-soaked lesions on leaves and pit-like spots on fruit.",
+    "prevention": [
+      "Plant resistant peach varieties when available.",
+      "Apply copper-based bactericides during dormant season and early spring.",
+      "Avoid overhead irrigation to reduce bacterial spread.",
+      "Ensure proper tree spacing for air circulation.",
+      "Remove severely infected shoots during pruning."
+    ]
+  },
+  {
+    "class_name": "Peach___healthy",
+    "display_name": "Healthy Peach",
+    "plant": "Peach",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Continue regular inspection for bacterial spot and leaf curl.",
+      "Apply dormant copper spray in late winter before bud swell.",
+      "Maintain proper pruning to keep an open vase-shaped canopy.",
+      "Thin fruit to reduce stress and improve air circulation.",
+      "Fertilize with balanced nutrients in early spring."
+    ]
+  },
+  {
+    "class_name": "Pepper,_bell___Bacterial_spot",
+    "display_name": "Bell Pepper Bacterial Spot",
+    "plant": "Pepper",
+    "severity": "high",
+    "description": "Caused by Xanthomonas campestris pv. vesicatoria, producing small water-soaked spots that turn brown on leaves and fruit.",
+    "prevention": [
+      "Use certified disease-free seeds and transplants.",
+      "Apply copper hydroxide + mancozeb sprays on a 7–10 day schedule.",
+      "Rotate with non-solanaceous crops for 2–3 years.",
+      "Avoid working in fields when plants are wet to prevent bacterial spread.",
+      "Remove and destroy infected plant debris at end of season."
+    ]
+  },
+  {
+    "class_name": "Pepper,_bell___healthy",
+    "display_name": "Healthy Bell Pepper",
+    "plant": "Pepper",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Continue scouting for bacterial spot and other foliar diseases.",
+      "Maintain consistent watering to avoid plant stress.",
+      "Apply mulch to prevent soil-borne pathogen splash onto leaves.",
+      "Rotate crops and avoid planting peppers after tomatoes or potatoes.",
+      "Ensure adequate calcium nutrition to prevent blossom end rot."
+    ]
+  },
+  {
+    "class_name": "Potato___Early_blight",
+    "display_name": "Potato Early Blight",
+    "plant": "Potato",
+    "severity": "moderate",
+    "description": "Caused by Alternaria solani, producing dark brown concentric ring (target-shaped) lesions on lower leaves.",
+    "prevention": [
+      "Rotate with non-solanaceous crops for at least 2 years.",
+      "Apply chlorothalonil or mancozeb fungicide when conditions favor disease.",
+      "Maintain adequate plant nutrition — potassium deficiency increases susceptibility.",
+      "Remove and destroy infected plant debris after harvest.",
+      "Use certified disease-free seed potatoes."
+    ]
+  },
+  {
+    "class_name": "Potato___Late_blight",
+    "display_name": "Potato Late Blight",
+    "plant": "Potato",
+    "severity": "critical",
+    "description": "Caused by Phytophthora infestans — the disease that caused the Irish Potato Famine. Produces water-soaked lesions that rapidly expand.",
+    "prevention": [
+      "Apply protectant fungicides (chlorothalonil or mancozeb) before disease appears.",
+      "Destroy volunteer potato plants and cull piles that harbor the pathogen.",
+      "Plant resistant potato varieties when available.",
+      "Avoid overhead irrigation, especially in cool humid weather.",
+      "Monitor weather forecasts and increase spraying during cool, wet conditions."
+    ]
+  },
+  {
+    "class_name": "Potato___healthy",
+    "display_name": "Healthy Potato",
+    "plant": "Potato",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Continue monitoring for early blight and late blight symptoms.",
+      "Maintain proper hilling to protect tubers from sunlight and spore splash.",
+      "Ensure good drainage to prevent waterlogging.",
+      "Use certified seed potatoes from reputable sources.",
+      "Rotate crops and avoid planting in the same field for consecutive seasons."
+    ]
+  },
+  {
+    "class_name": "Raspberry___healthy",
+    "display_name": "Healthy Raspberry",
+    "plant": "Raspberry",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Prune floricanes after harvest and remove them from the planting.",
+      "Maintain good air circulation by proper trellis training and row spacing.",
+      "Apply dormant lime-sulfur spray in late winter.",
+      "Control weeds that compete for nutrients and harbor pests.",
+      "Water at the base to keep foliage dry and reduce fungal risk."
+    ]
+  },
+  {
+    "class_name": "Soybean___healthy",
+    "display_name": "Healthy Soybean",
+    "plant": "Soybean",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Rotate soybeans with corn or other non-host crops.",
+      "Scout regularly for sudden death syndrome and soybean rust.",
+      "Use seed treatments to protect against early-season soil-borne diseases.",
+      "Maintain proper soil drainage and avoid compaction.",
+      "Select varieties with resistance to prevalent diseases in your area."
+    ]
+  },
+  {
+    "class_name": "Squash___Powdery_mildew",
+    "display_name": "Squash Powdery Mildew",
+    "plant": "Squash",
+    "severity": "moderate",
+    "description": "Caused by Podosphaera xanthii, producing white powdery coating on leaf surfaces.",
+    "prevention": [
+      "Plant resistant squash varieties (look for PM resistance ratings).",
+      "Apply potassium bicarbonate, neem oil, or sulfur at first sign of infection.",
+      "Ensure adequate plant spacing for air circulation.",
+      "Avoid excessive nitrogen fertilization.",
+      "Water at the soil level in the morning to allow foliage to dry quickly."
+    ]
+  },
+  {
+    "class_name": "Strawberry___Leaf_scorch",
+    "display_name": "Strawberry Leaf Scorch",
+    "plant": "Strawberry",
+    "severity": "moderate",
+    "description": "Caused by Diplocarpon earlianum, producing irregular purple blotches on leaves that merge and cause leaf death.",
+    "prevention": [
+      "Plant resistant strawberry varieties.",
+      "Remove and destroy infected leaves and old plant debris.",
+      "Ensure proper plant spacing and avoid overcrowding.",
+      "Apply fungicides (captan or copper) during early growth stages.",
+      "Renovate strawberry beds annually by mowing and thinning after harvest."
+    ]
+  },
+  {
+    "class_name": "Strawberry___healthy",
+    "display_name": "Healthy Strawberry",
+    "plant": "Strawberry",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Maintain proper spacing between plants for air circulation.",
+      "Apply straw mulch to suppress weeds and prevent soil splash.",
+      "Monitor for leaf scorch, gray mold, and powdery mildew.",
+      "Renovate beds after harvest by removing old foliage.",
+      "Ensure consistent watering, especially during fruit development."
+    ]
+  },
+  {
+    "class_name": "Tomato___Bacterial_spot",
+    "display_name": "Tomato Bacterial Spot",
+    "plant": "Tomato",
+    "severity": "high",
+    "description": "Caused by Xanthomonas species, producing small dark water-soaked spots on leaves, stems, and fruit.",
+    "prevention": [
+      "Use pathogen-free certified seeds and transplants.",
+      "Apply copper-based bactericides on a regular preventive schedule.",
+      "Rotate with non-solanaceous crops for at least 2 years.",
+      "Avoid working with plants when foliage is wet.",
+      "Remove and destroy all crop debris at end of season."
+    ]
+  },
+  {
+    "class_name": "Tomato___Early_blight",
+    "display_name": "Tomato Early Blight",
+    "plant": "Tomato",
+    "severity": "moderate",
+    "description": "Caused by Alternaria solani, producing dark brown target-shaped lesions on lower leaves first.",
+    "prevention": [
+      "Mulch around plants to prevent soil splash onto lower leaves.",
+      "Apply chlorothalonil or copper fungicide when first symptoms appear.",
+      "Rotate crops — avoid planting tomatoes in the same spot for 3 years.",
+      "Remove lower leaves that touch the ground.",
+      "Stake or cage plants to improve air circulation."
+    ]
+  },
+  {
+    "class_name": "Tomato___Late_blight",
+    "display_name": "Tomato Late Blight",
+    "plant": "Tomato",
+    "severity": "critical",
+    "description": "Caused by Phytophthora infestans, producing large water-soaked lesions with white mold on leaf undersides.",
+    "prevention": [
+      "Apply protectant fungicides (chlorothalonil or copper) before disease appears.",
+      "Destroy all infected plant material immediately — do not compost.",
+      "Avoid overhead watering, especially during cool evening hours.",
+      "Plant resistant varieties such as Defiant, Mountain Magic, or Iron Lady.",
+      "Monitor late blight forecasting systems in your region."
+    ]
+  },
+  {
+    "class_name": "Tomato___Leaf_Mold",
+    "display_name": "Tomato Leaf Mold",
+    "plant": "Tomato",
+    "severity": "moderate",
+    "description": "Caused by Passalora fulva, producing yellow patches on upper leaf surfaces and olive-green mold underneath.",
+    "prevention": [
+      "Improve greenhouse ventilation to reduce humidity below 85%.",
+      "Space plants adequately and prune lower leaves for airflow.",
+      "Use resistant tomato varieties carrying the Cf resistance genes.",
+      "Avoid leaf wetness by watering at the base of plants.",
+      "Apply fungicides like chlorothalonil if conditions persistently favor disease."
+    ]
+  },
+  {
+    "class_name": "Tomato___Septoria_leaf_spot",
+    "display_name": "Tomato Septoria Leaf Spot",
+    "plant": "Tomato",
+    "severity": "moderate",
+    "description": "Caused by Septoria lycopersici, producing small circular spots with dark borders and gray centers on lower leaves.",
+    "prevention": [
+      "Remove and destroy infected lower leaves immediately.",
+      "Apply chlorothalonil or mancozeb fungicide at first sign of disease.",
+      "Mulch to prevent rain splash of soil-borne spores onto leaves.",
+      "Rotate with non-solanaceous crops for at least 2 years.",
+      "Avoid overhead irrigation and water early in the day."
+    ]
+  },
+  {
+    "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "display_name": "Tomato Spider Mites",
+    "plant": "Tomato",
+    "severity": "moderate",
+    "description": "Infestation by Tetranychus urticae, causing stippled, yellowed leaves with fine webbing on undersides.",
+    "prevention": [
+      "Spray plants with strong water jets to dislodge mites from leaf undersides.",
+      "Introduce predatory mites (Phytoseiulus persimilis) as biological control.",
+      "Apply insecticidal soap or neem oil, covering leaf undersides thoroughly.",
+      "Avoid broad-spectrum insecticides that kill natural mite predators.",
+      "Maintain adequate plant hydration — drought-stressed plants are more susceptible."
+    ]
+  },
+  {
+    "class_name": "Tomato___Target_Spot",
+    "display_name": "Tomato Target Spot",
+    "plant": "Tomato",
+    "severity": "moderate",
+    "description": "Caused by Corynespora cassiicola, producing brown target-like lesions with concentric rings on leaves.",
+    "prevention": [
+      "Improve air circulation through proper staking and pruning.",
+      "Apply chlorothalonil or azoxystrobin fungicide preventively.",
+      "Remove and destroy infected leaves promptly.",
+      "Avoid overhead irrigation and water at the base of plants.",
+      "Rotate with non-host crops for at least 2 seasons."
+    ]
+  },
+  {
+    "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "display_name": "Tomato Yellow Leaf Curl Virus",
+    "plant": "Tomato",
+    "severity": "critical",
+    "description": "A viral disease spread by whiteflies (Bemisia tabaci), causing severe leaf curling, yellowing, and stunted growth.",
+    "prevention": [
+      "Control whitefly populations with reflective mulches and insecticides.",
+      "Use TYLCV-resistant tomato varieties (Ty gene varieties).",
+      "Install fine-mesh insect-proof netting over young transplants.",
+      "Remove and destroy infected plants immediately to reduce viral spread.",
+      "Use yellow sticky traps to monitor and reduce whitefly populations."
+    ]
+  },
+  {
+    "class_name": "Tomato___Tomato_mosaic_virus",
+    "display_name": "Tomato Mosaic Virus",
+    "plant": "Tomato",
+    "severity": "high",
+    "description": "A highly stable virus causing mosaic light/dark green patterns on leaves, leaf distortion, and reduced fruit quality.",
+    "prevention": [
+      "Use certified virus-free seeds and transplants.",
+      "Wash hands and sterilize tools with 10% bleach before handling plants.",
+      "Do not smoke near tomato plants — tobacco can carry the virus.",
+      "Remove and destroy infected plants immediately.",
+      "Plant resistant varieties carrying the Tm-2 resistance gene."
+    ]
+  },
+  {
+    "class_name": "Tomato___healthy",
+    "display_name": "Healthy Tomato",
+    "plant": "Tomato",
+    "severity": "none",
+    "description": "No disease detected. The leaf appears healthy.",
+    "prevention": [
+      "Continue regular scouting for early signs of blight, mold, or viral symptoms.",
+      "Maintain consistent watering — avoid drought stress and overwatering.",
+      "Stake or cage plants for good air circulation.",
+      "Apply mulch to prevent soil-borne pathogens from splashing onto leaves.",
+      "Rotate tomato planting locations each year."
+    ]
+  }
+]

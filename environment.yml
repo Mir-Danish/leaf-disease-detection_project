@@ -1,0 +1,17 @@
+name: leaf_disease
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - matplotlib
+  - scikit-learn
+  - pillow
+  - tqdm
+  - jupyter
+  - notebook
+  - pip:
+    - opencv-python
+    - tensorflow==2.13.0
