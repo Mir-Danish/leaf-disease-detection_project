@@ -248,9 +248,7 @@ async def me(request: Request):
         raise HTTPException(status_code=401, detail="Not authenticated.")
     return user
 
-# ─────────────────────────────────────────────────────────────
-#  Disease Information — fetched from MongoDB 'diseases' collection
-# ─────────────────────────────────────────────────────────────
+
 DEFAULT_HEALTHY_TIPS = {
     "description": "Your plant appears to be in excellent health! Maintenance is key to keeping it that way.",
     "prevention": [
@@ -282,9 +280,7 @@ async def get_disease_info(class_name: str) -> dict:
         return DEFAULT_HEALTHY_TIPS
     return DEFAULT_DISEASE_TIPS
 
-# ─────────────────────────────────────────────────────────────
-#  Predict Route
-# ─────────────────────────────────────────────────────────────
+
 @app.post("/predict")
 async def predict(request: Request, file: UploadFile = File(...)):
     if models["classifier"] is None:
@@ -373,7 +369,7 @@ async def predict(request: Request, file: UploadFile = File(...)):
     return result
 
 # ─────────────────────────────────────────────────────────────
-#  Prediction History Route
+#  Prediction History Route & Stats
 # ─────────────────────────────────────────────────────────────
 @app.get("/api/history")
 async def get_history(request: Request):
@@ -391,6 +387,76 @@ async def get_history(request: Request):
     for item in history:
         item["created_at"] = item["created_at"].isoformat()
     return {"history": history}
+
+@app.get("/api/history/stats")
+async def get_history_stats(request: Request):
+    user = await get_current_user(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated.")
+    
+    # Get all predictions for this user
+    cursor = predictions_collection.find(
+        {"email": user["email"]},
+        {"_id": 0, "predicted_class": 1, "confidence": 1, "created_at": 1}
+    )
+    predictions = await cursor.to_list(length=None)
+    
+    # Retrieve all diseases to build plant and severity lookup
+    disease_docs = await diseases_collection.find({}, {"class_name": 1, "severity": 1, "plant": 1}).to_list(length=100)
+    severity_map = {}
+    for d in disease_docs:
+        clean_name = d["class_name"].replace('___', ' - ').replace('_', ' ')
+        severity_map[clean_name] = {
+            "severity": d.get("severity", "unknown"),
+            "plant": d.get("plant", "Unknown")
+        }
+        
+    disease_counts = {}
+    plant_counts = {}
+    health_counts = {"Healthy": 0, "Diseased": 0}
+    severity_counts = {"none": 0, "moderate": 0, "high": 0, "critical": 0, "unknown": 0}
+    
+    for p in predictions:
+        pred_class = p["predicted_class"]
+        
+        # 1. Disease counts
+        disease_counts[pred_class] = disease_counts.get(pred_class, 0) + 1
+        
+        # 2. Plant & Severity Lookup
+        details = severity_map.get(pred_class)
+        if details:
+            plant = details["plant"]
+            severity = details["severity"]
+        else:
+            # Parse from name if not matching directly
+            parts = pred_class.split(" - ")
+            plant = parts[0] if len(parts) > 0 else "Unknown"
+            severity = "none" if "healthy" in pred_class.lower() else "unknown"
+            
+        plant_counts[plant] = plant_counts.get(plant, 0) + 1
+        
+        # 3. Healthy vs Diseased
+        if "healthy" in pred_class.lower():
+            health_counts["Healthy"] += 1
+        else:
+            health_counts["Diseased"] += 1
+            
+        # 4. Severity counts
+        severity_counts[severity] = severity_counts.get(severity, 0) + 1
+        
+    return {
+        "total_scans": len(predictions),
+        "disease_counts": disease_counts,
+        "plant_counts": plant_counts,
+        "health_counts": health_counts,
+        "severity_counts": severity_counts
+    }
+
+@app.get("/api/diseases")
+async def get_all_diseases():
+    cursor = diseases_collection.find({}, {"_id": 0})
+    diseases = await cursor.to_list(length=100)
+    return {"diseases": diseases}
 
 if __name__ == "__main__":
     import uvicorn

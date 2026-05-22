@@ -13,11 +13,7 @@ except ImportError:
     print("'ultralytics' library not found. Please install it using: pip install ultralytics")
     YOLO = None
 
-# ─────────────────────────────────────────────────────────────
-#  Automatically detect current project directory
-# ─────────────────────────────────────────────────────────────
 PROJECT_DIR = os.path.abspath(os.path.dirname(__file__))
-# ─────────────────────────────────────────────────────────────
 
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "output")
 METADATA_PATH = os.path.join(OUTPUT_DIR, "metadata.pkl")

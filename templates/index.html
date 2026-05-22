@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -42,7 +44,7 @@
         </div>
     </nav>
 
-    <main class="container">
+    <main class="container{% if user %} dashboard-active{% endif %}">
         <header>
             <h1>GreenGuard<span></span></h1>
             <p>Advanced Plant Disease Detection & Analysis</p>
@@ -159,15 +161,73 @@
             </div>
         </section>
 
-        <!-- ─── Prediction History (logged-in users) ─── -->
+        <!-- ─── Analytics & History Dashboard (logged-in users) ─── -->
         {% if user %}
-        <section id="history-section" class="history-section">
-            <div class="result-card">
-                <div class="card-header">
-                    <h2>Recent Predictions</h2>
+        <section id="dashboard-section" class="dashboard-section">
+            <div class="dashboard-tabs">
+                <button id="tab-history" class="dash-tab active">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+                    Recent Scans
+                </button>
+                <button id="tab-analytics" class="dash-tab">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    My Analytics
+                </button>
+            </div>
+
+            <!-- Recent Scans View -->
+            <div id="view-history" class="dash-view">
+                <div class="result-card">
+                    <div class="card-header">
+                        <h2>Recent Predictions</h2>
+                    </div>
+                    <div id="history-list" class="history-list">
+                        <p class="text-dim">Loading history...</p>
+                    </div>
                 </div>
-                <div id="history-list" class="history-list">
-                    <p class="text-dim">Loading history...</p>
+            </div>
+
+            <!-- My Analytics View -->
+            <div id="view-analytics" class="dash-view hidden">
+                <div class="result-card">
+                    <div class="card-header">
+                        <h2>Scan History Analytics</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-total-scans">0</span>
+                            <span class="stat-label">Total Scans</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-healthy-pct">0%</span>
+                            <span class="stat-label">Healthy Ratio</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-most-common">-</span>
+                            <span class="stat-label">Most Detected</span>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-container">
+                        <div class="chart-box">
+                            <h4>Plant Types Scanned</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-plants"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-box">
+                            <h4>Disease Severity Distribution</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-severity"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-box full-width">
+                            <h4>Detected Diseases Summary</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-diseases"></canvas>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

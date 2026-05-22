@@ -214,6 +214,11 @@ body {
     animation: fadeIn 0.8s ease-out;
     margin-top: 1rem;
     margin-bottom: 2rem;
+    transition: max-width 0.3s ease;
+}
+
+.container.dashboard-active {
+    max-width: 950px;
 }
 
 @keyframes fadeIn {
@@ -763,7 +768,187 @@ header p {
     to { transform: rotate(360deg); }
 }
 
+/* ─── Dashboard Section ─── */
+.dashboard-section {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 2rem;
+    width: 100%;
+}
+
+.dashboard-tabs {
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    width: fit-content;
+    margin: 0 auto 2rem;
+}
+
+.dash-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Inter', sans-serif;
+}
+
+.dash-tab svg {
+    opacity: 0.7;
+    transition: stroke 0.2s ease;
+}
+
+.dash-tab:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.dash-tab.active {
+    background: var(--primary);
+    color: #000;
+    box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.dash-tab.active svg {
+    stroke: #000;
+    opacity: 1;
+}
+
+.dash-view {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: rgba(46, 204, 113, 0.3);
+    background: rgba(46, 204, 113, 0.02);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -5px rgba(46, 204, 113, 0.15);
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-shadow: 0 0 15px var(--primary-glow);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+/* Charts Layout */
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+}
+
+.chart-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chart-box:hover {
+    border-color: rgba(46, 204, 113, 0.3);
+    background: rgba(46, 204, 113, 0.02);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -5px rgba(46, 204, 113, 0.15);
+}
+
+.chart-box h4 {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px;
+}
+
+.chart-box.full-width {
+    grid-column: span 2;
+}
+
+.chart-box.full-width .chart-wrapper {
+    height: 240px;
+}
+
+
+
+/* Utility layout helper */
+.flex-column { flex-direction: column; }
+.md-flex-row { flex-direction: column; } /* Overwritten in media queries */
+
 /* ─── Responsive ─── */
+@media (max-width: 600px) {
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-box.full-width {
+        grid-column: span 1;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 768px) {
+    .md-flex-row {
+        flex-direction: row !important;
+    }
+}
+
 @media (max-width: 500px) {
     .navbar {
         padding: 0 1rem;

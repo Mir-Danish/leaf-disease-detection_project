@@ -199,8 +199,11 @@ async function analyzeImage() {
             alert(data.error);
         } else {
             displayResults(data);
-            // Reload history if logged in
+            // Reload history and refresh charts if logged in
             loadHistory();
+            if (document.getElementById('tab-analytics')) {
+                loadAnalyticsCharts();
+            }
         }
     } catch (err) {
         console.error(err);
@@ -302,4 +305,234 @@ async function loadHistory() {
 }
 
 // Load history on page load
-document.addEventListener('DOMContentLoaded', loadHistory);
+document.addEventListener('DOMContentLoaded', () => {
+    loadHistory();
+});
+
+// ─────────────────────────────────────────────────────────────
+//  Interactive Charts & Reference Database Logic
+// ─────────────────────────────────────────────────────────────
+
+const CHART_COLORS = {
+    primary: '#2ecc71',
+    primaryGlow: 'rgba(46, 204, 113, 0.4)',
+    accent1: '#3b82f6', // blue
+    accent2: '#8b5cf6', // violet
+    accent3: '#ec4899', // pink
+    accent4: '#f59e0b', // yellow
+    accent5: '#f97316', // orange
+    danger: '#ef4444',
+    text: '#f1f5f9',
+    textDim: '#94a3b8',
+    gridLines: 'rgba(255, 255, 255, 0.08)',
+    sliceColors: ['#2ecc71', '#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899', '#f97316', '#14b8a6', '#a855f7']
+};
+
+// Set Chart.js Defaults if Chart is defined
+if (typeof Chart !== 'undefined') {
+    Chart.defaults.color = CHART_COLORS.textDim;
+    Chart.defaults.font.family = "'Inter', sans-serif";
+}
+
+let activeCharts = {};
+
+// Dashboard Tab Controls
+const tabHistory = document.getElementById('tab-history');
+const tabAnalytics = document.getElementById('tab-analytics');
+
+const viewHistory = document.getElementById('view-history');
+const viewAnalytics = document.getElementById('view-analytics');
+
+if (tabHistory && tabAnalytics) {
+    tabHistory.addEventListener('click', () => switchDashboardTab('history'));
+    tabAnalytics.addEventListener('click', () => switchDashboardTab('analytics'));
+}
+
+function switchDashboardTab(tab) {
+    tabHistory.classList.toggle('active', tab === 'history');
+    tabAnalytics.classList.toggle('active', tab === 'analytics');
+
+    viewHistory.classList.toggle('hidden', tab !== 'history');
+    viewAnalytics.classList.toggle('hidden', tab !== 'analytics');
+
+    if (tab === 'analytics') {
+        loadAnalyticsCharts();
+    }
+}
+
+// User Analytics Charts
+async function loadAnalyticsCharts() {
+    try {
+        const res = await fetch('/api/history/stats');
+        if (!res.ok) return;
+        const stats = await res.json();
+
+        // Populate Stats Cards
+        document.getElementById('stat-total-scans').textContent = stats.total_scans;
+        
+        const healthyRatio = stats.total_scans > 0 
+            ? Math.round((stats.health_counts.Healthy / stats.total_scans) * 100) 
+            : 0;
+        document.getElementById('stat-healthy-pct').textContent = `${healthyRatio}%`;
+
+        let mostCommon = '-';
+        let maxCount = 0;
+        for (const [disease, count] of Object.entries(stats.disease_counts)) {
+            if (count > maxCount) {
+                maxCount = count;
+                mostCommon = disease;
+            }
+        }
+        document.getElementById('stat-most-common').textContent = mostCommon !== '-' ? mostCommon.split(' - ').pop() : '-';
+
+        // Render Charts
+        renderPlantsChart(stats.plant_counts);
+        renderSeverityChart(stats.severity_counts);
+        renderDiseasesChart(stats.disease_counts);
+
+    } catch (err) {
+        console.error("Failed to load analytics stats:", err);
+    }
+}
+
+function renderPlantsChart(plantCounts) {
+    const ctx = document.getElementById('chart-plants');
+    if (!ctx) return;
+    if (activeCharts['plants']) activeCharts['plants'].destroy();
+
+    const labels = Object.keys(plantCounts);
+    const data = Object.values(plantCounts);
+
+    if (labels.length === 0) {
+        labels.push("No Data");
+        data.push(1);
+    }
+
+    activeCharts['plants'] = new Chart(ctx.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: data,
+                backgroundColor: CHART_COLORS.sliceColors,
+                borderWidth: 1,
+                borderColor: 'rgba(15, 23, 42, 0.8)'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: { color: CHART_COLORS.text, boxWidth: 10, font: { size: 10 } }
+                }
+            }
+        }
+    });
+}
+
+function renderSeverityChart(severityCounts) {
+    const ctx = document.getElementById('chart-severity');
+    if (!ctx) return;
+    if (activeCharts['severity']) activeCharts['severity'].destroy();
+
+    const labels = ['Healthy', 'Moderate', 'High', 'Critical', 'Unknown'];
+    const data = [
+        severityCounts.none || 0,
+        severityCounts.moderate || 0,
+        severityCounts.high || 0,
+        severityCounts.critical || 0,
+        severityCounts.unknown || 0
+    ];
+
+    const colors = [
+        '#2ecc71', // healthy (none)
+        '#f59e0b', // moderate
+        '#f97316', // high
+        '#ef4444', // critical
+        '#94a3b8'  // unknown
+    ];
+
+    // If all are zero (no stats yet), show a simple placeholder
+    const allZero = data.every(val => val === 0);
+    const finalData = allZero ? [1, 0, 0, 0, 0] : data;
+    const finalLabels = allZero ? ['No Scans Yet', 'Moderate', 'High', 'Critical', 'Unknown'] : labels;
+    const finalColors = allZero ? ['rgba(255, 255, 255, 0.05)', '#f59e0b', '#f97316', '#ef4444', '#94a3b8'] : colors;
+
+    activeCharts['severity'] = new Chart(ctx.getContext('2d'), {
+        type: 'pie',
+        data: {
+            labels: finalLabels,
+            datasets: [{
+                data: finalData,
+                backgroundColor: finalColors,
+                borderWidth: 1,
+                borderColor: 'rgba(15, 23, 42, 0.8)'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: { color: CHART_COLORS.text, boxWidth: 10, font: { size: 10 } }
+                }
+            }
+        }
+    });
+}
+
+function renderDiseasesChart(diseaseCounts) {
+    const ctx = document.getElementById('chart-diseases');
+    if (!ctx) return;
+    if (activeCharts['diseases']) activeCharts['diseases'].destroy();
+
+    const sorted = Object.entries(diseaseCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+
+    const labels = sorted.map(x => x[0]);
+    const data = sorted.map(x => x[1]);
+
+    if (labels.length === 0) {
+        labels.push("No diseases scanned yet");
+        data.push(0);
+    }
+
+    activeCharts['diseases'] = new Chart(ctx.getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Scan Count',
+                data: data,
+                backgroundColor: 'rgba(46, 204, 113, 0.7)',
+                borderColor: CHART_COLORS.primary,
+                borderWidth: 1,
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            scales: {
+                x: {
+                    grid: { color: CHART_COLORS.gridLines },
+                    ticks: { color: CHART_COLORS.textDim, precision: 0 }
+                },
+                y: {
+                    grid: { display: false },
+                    ticks: { color: CHART_COLORS.text, font: { size: 10 } }
+                }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+}
+
+

@@ -31,7 +31,6 @@ if gpus:
 else:
     print("No GPU detected — running on CPU.")
 
-
 print(f"\nProject Dir : {PROJECT_DIR}")
 if not os.path.exists(METADATA_PATH):
     print(f"Error: {METADATA_PATH} not found. Run preprocess.py first.")

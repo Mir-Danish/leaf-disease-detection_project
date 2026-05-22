@@ -9,10 +9,6 @@ from sklearn.metrics import classification_report, accuracy_score, confusion_mat
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# ─────────────────────────────────────────────────────────────
-#  Project paths
-# ─────────────────────────────────────────────────────────────
-# Automatically detect current project directory
 PROJECT_DIR = os.path.abspath(os.path.dirname(__file__))
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "output")
 METADATA_PATH = os.path.join(OUTPUT_DIR, "metadata.pkl")
@@ -25,8 +21,7 @@ def fix_path(path):
     """Fixes absolute paths in metadata if the project has been moved."""
     if os.path.exists(path):
         return path
-    
-    # Try to find the file relative to the current PROJECT_DIR
+
     for marker in ['PlantDoc-Dataset', 'PlantVillage']:
         if marker in path:
             relative_part = path.split(marker)[-1].lstrip('\\/')

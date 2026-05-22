@@ -7,11 +7,7 @@ from tensorflow.keras.applications.resnet50 import ResNet50, preprocess_input
 from tensorflow.keras.preprocessing.image import load_img, img_to_array
 from tqdm import tqdm
 
-# ─────────────────────────────────────────────────────────────
-#  ✏️  Set your project directory (Already set for Danish)
-# ─────────────────────────────────────────────────────────────
 PROJECT_DIR = os.path.abspath(os.path.dirname(__file__))
-# ─────────────────────────────────────────────────────────────
 
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "output")
 METADATA_PATH = os.path.join(OUTPUT_DIR, "metadata.pkl")
@@ -36,8 +32,6 @@ def extract_features_for_split(model, img_paths, labels, split_name, batch_size=
     
     features = []
     
-    # We load standard sizes directly and run them through ResNet
-    # tqdm will give us a nice progress bar
     for i in tqdm(range(0, len(img_paths), batch_size), desc=f" {split_name.capitalize()} Batches"):
         batch_paths = img_paths[i:i + batch_size]
         batch_imgs = []
@@ -55,16 +49,14 @@ def extract_features_for_split(model, img_paths, labels, split_name, batch_size=
             continue
             
         batch_imgs = np.array(batch_imgs)
-        # ResNet50 specific preprocessing (subtracts ImageNet mean)
+
         batch_imgs = preprocess_input(batch_imgs)
         
-        # verbose=0 to hide predict's default progress bar, since we use tqdm
         batch_features = model.predict(batch_imgs, verbose=0)
         features.append(batch_features)
         
     features = np.vstack(features)
     labels = np.array(labels)
-    
     print(f"Extracted shape: {features.shape}")
     
     feat_path = os.path.join(OUTPUT_DIR, f"{split_name}_features.npy")
