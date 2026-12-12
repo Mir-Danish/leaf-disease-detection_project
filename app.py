@@ -16,6 +16,9 @@ import motor.motor_asyncio
 from datetime import datetime, timezone
 from dotenv import load_dotenv
 
+# Load environment variables before importing modules that read os.getenv at import time
+load_dotenv()
+
 from auth import hash_password, verify_password, create_access_token, decode_access_token
 from model_downloader import ensure_models
 
@@ -23,11 +26,6 @@ try:
     from ultralytics import YOLO
 except ImportError:
     YOLO = None
-
-# ─────────────────────────────────────────────────────────────
-#  Load environment variables
-# ─────────────────────────────────────────────────────────────
-load_dotenv()
 
 # ─────────────────────────────────────────────────────────────
 #  Configuration

@@ -7,10 +7,8 @@ if they are not already present locally.
 import os
 import urllib.request
 
-HF_REPO_BASE = os.getenv(
-    "HF_MODEL_URL",
-    "https://huggingface.co/YOUR_USERNAME/leaf-disease-classifier/resolve/main"
-)
+DEFAULT_HF_REPO_BASE = "https://huggingface.co/YOUR_USERNAME/leaf-disease-classifier/resolve/main"
+HF_REPO_BASE = os.getenv("HF_MODEL_URL", DEFAULT_HF_REPO_BASE)
 
 FILES_TO_DOWNLOAD = {
     "disease_classifier_finetuned.keras": "output/disease_classifier_finetuned.keras",
@@ -44,6 +42,8 @@ def ensure_models(project_dir: str) -> None:
     print("─" * 50)
     print("Checking model files...")
 
+    repo_base = os.getenv("HF_MODEL_URL", HF_REPO_BASE).rstrip("/")
+
     for filename, local_rel_path in FILES_TO_DOWNLOAD.items():
         local_path = os.path.join(project_dir, local_rel_path)
 
@@ -51,7 +51,7 @@ def ensure_models(project_dir: str) -> None:
             size_mb = os.path.getsize(local_path) / (1024 * 1024)
             print(f"  ✓ {filename} already exists ({size_mb:.1f} MB)")
         else:
-            url = f"{HF_REPO_BASE}/{filename}"
+            url = f"{repo_base}/{filename}"
             print(f"  ✗ {filename} not found — downloading from Hugging Face...")
             try:
                 download_file(url, local_path)
