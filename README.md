@@ -98,7 +98,21 @@ pip install ultralytics
 
 ### Step 4: Create the `.env` Configuration File
 
-The `.env` file is excluded from Git, so create a new file named `.env` in the root of the project (`leaf-disease-detection_project/.env`) with the following variables:
+The `.env` file is excluded from Git, so copy the provided `.env.example` template to `.env` in the root of the project (`leaf-disease-detection_project/.env`) and update the values:
+
+**Windows (PowerShell):**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
+
+```bash
+cp .env.example .env
+```
+
+Example `.env` contents:
 
 ```env
 MONGODB_URI=mongodb://localhost:27017
@@ -233,6 +247,7 @@ leaf-disease-detection_project/
 ├── output/                    # Created automatically; stores downloaded/trained model files
 ├── requirements.txt           # Python dependencies for the web app
 ├── environment.yml            # Conda environment for training/notebooks
+├── .env.example               # Example environment variables template
 ├── Dockerfile                 # Container definition (Python 3.10-slim)
 └── render.yaml                # Render deployment configuration
 ```
